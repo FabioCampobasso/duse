@@ -1,0 +1,129 @@
+import React, { useState } from "react";
+import ShowFilter from "./ShowFilter.jsx";
+import ShowCard from "./ShowCard.jsx";
+import useData from "./ReadData.jsx";
+import useUserLocation from "./UserLocation.jsx";
+import citiesData from "../cities_coord.json";
+import { format } from "date-fns";
+import ResponsiveFooter from "./ResponsiveFooter.jsx";
+import {
+  movieTitle,
+  releaseDate,
+} from "../movie_details.js";
+import { formatAllDate } from "./services/date_formatter";
+import Sinossi from "./Sinossi"
+
+const locandina_vert = new URL(
+  `./img/${import.meta.env.VITE_BASE_PATH}-vert.webp`,
+  import.meta.url
+).href;
+const locandina_orizz = new URL(
+  `./img/${import.meta.env.VITE_BASE_PATH}-orizz.webp`,
+  import.meta.url
+).href;
+
+const ShowElements = () => {
+  const [isExpanded, setIsExpanded] = useState(false);
+  const currentDate = new Date();
+  const CurrentFormattedDate = format(currentDate, "yyyy-MM-dd");
+  const { location, requestLocation } = useUserLocation();
+
+  // Stati per la ricerca e i filtri
+  const [searchCity, setSearchCity] = useState("");
+  const [selectedCity, setSelectedCity] = useState(null);
+  const [selectedDate, setSelectedDate] = useState(CurrentFormattedDate);
+  const [selectedDistance, setSelectedDistance] = useState(100);
+  const [searchParams, setSearchParams] = useState(null);
+
+  // Hook per i dati con i parametri di ricerca
+  const { data, loading, error } = useData(searchParams);
+
+  // Gestione della ricerca API
+  const handleSearch = (params) => {
+    setSearchParams(params);
+  };
+
+  // Gestione del cambio città
+  const handleCityChange = (event) => {
+    let cityName = event.target.value;
+    setSearchCity(cityName);
+
+    cityName = cityName.trimEnd();
+    const city = citiesData.cities.find(
+      (c) => c.name.toLowerCase() === cityName.toLowerCase()
+    );
+
+    if (city) {
+      setSelectedCity(city);
+    } else {
+      setSelectedCity(null);
+    }
+  };
+
+  // Gestione del cambio data
+  const handleDateChange = (date) => {
+    setSelectedDate(date);
+  };
+
+  // Gestione del cambio distanza
+  const handleDistanceChange = (e) => {
+    setSelectedDistance(parseFloat(e.target.value));
+  };
+
+  return (
+    <main className="d-flex flex-column">
+      <div className="flex flex-col lg:flex-row">
+       
+        <header className="w-full bg-zinc-900 flex lg:pb-24 justify-center items-center lg:items-start lg:p-8 lg:px-12 h-full lg:h-screen lg:fixed lg:w-1/4 lg:overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none']">
+          <div className="w-full">
+            <img
+              src={locandina_orizz}
+              className="w-full h-full shadow-lg mx-auto mt-1 lg:hidden"
+              style={{ objectFit: "cover" }}
+            />
+            <img
+              src={locandina_vert}
+              className="hidden lg:block w-full h-full shadow-lg mx-auto"
+              style={{ objectFit: "cover" }}
+            />
+            <h1 className="text-zinc-100 font-bold px-7 text-center text-3xl mt-3 mb-2 lg:text-4xl lg:text-left lg:mb-5 uppercase leading-none">
+              {movieTitle}
+            </h1>
+            <p className="text-white text-center mb-2 w-full uppercase text-regular-it">
+              {formatAllDate(releaseDate).info}
+            </p>
+            <Sinossi isExpanded={isExpanded} setIsExpanded={setIsExpanded} />
+          </div>
+        </header>
+
+        {/* Contenuto principale con filtri e risultati */}
+        <div className="w-full lg:ml-[25%] lg:w-3/4 flex flex-col">
+          <div className="sticky top-0 z-50">
+            <ShowFilter
+              location={location}
+              requestLocation={requestLocation}
+              searchCity={searchCity}
+              handleCityChange={handleCityChange}
+              selectedDate={selectedDate}
+              handleDateChange={handleDateChange}
+              CurrentFormattedDate={CurrentFormattedDate}
+              selectedDistance={selectedDistance}
+              handleDistanceChange={handleDistanceChange}
+              handleSearch={handleSearch}
+            />
+          </div>
+          <ShowCard
+            cinemas={data}
+            selectedDate={selectedDate}
+            loading={loading}
+            error={error}
+          />
+
+          <ResponsiveFooter />
+        </div>
+      </div>
+    </main>
+  );
+};
+
+export default ShowElements;
