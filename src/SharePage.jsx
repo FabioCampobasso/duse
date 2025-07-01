@@ -176,8 +176,8 @@ function SharePage() {
               <div className="space-y-4">
                 {cinemas.length > 0 ? (
                   cinemas.map((cinema, index) => (
-                    <div 
-                      key={index} 
+                    <div
+                      key={index}
                       className={
                         index === 0 && selectedDate === date
                           ? "rounded-2xl overflow-hidden bg-rose-600 p-1"
@@ -189,8 +189,14 @@ function SharePage() {
                           Cinema suggerito per te
                         </div>
                       )}
-                      <div className={index === 0 && selectedDate === date ? "p-3 bg-zinc-100 rounded-xl" : ""}>
-                        <h2 
+                      <div
+                        className={
+                          index === 0 && selectedDate === date
+                            ? "p-3 bg-zinc-100 rounded-xl"
+                            : ""
+                        }
+                      >
+                        <h2
                           className="text-md font-bold text-zinc-700 cursor-pointer"
                           onClick={() => {
                             if (cinema.link && cinema.link.includes("http")) {
@@ -229,7 +235,8 @@ function SharePage() {
                 ) : (
                   <div className="text-center py-4">
                     <p className="text-zinc-600">
-                      Nessun cinema trovato in questa zona per la data selezionata
+                      Nessun cinema trovato in questa zona per la data
+                      selezionata
                     </p>
                   </div>
                 )}

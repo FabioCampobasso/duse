@@ -119,7 +119,7 @@ const ShowCard = ({ cinemas, selectedDate, loading, error }) => {
                           )}
                       </div>
                       <button
-                        className="bg-zinc-300 text-bold text-zinc-800 p-2 lg:!p- mt-2 text-xs lg:text-md rounded-pill hover:bg-rose-600 hover:text-zinc-100 transition-colors flex items-center"
+                        className="bg-zinc-300 text-bold text-zinc-800 p-2 lg:!p- mt-2 text-xs lg:text-md rounded-pill hover:bg-[#4488a4] hover:text-zinc-100 transition-colors flex items-center"
                         onClick={() => handleShare(cinema)}
                       >
                         <Share className="hidden lg:block" size={20} />

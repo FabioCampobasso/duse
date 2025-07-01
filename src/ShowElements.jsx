@@ -6,25 +6,22 @@ import useUserLocation from "./UserLocation.jsx";
 import citiesData from "../cities_coord.json";
 import { format } from "date-fns";
 import ResponsiveFooter from "./ResponsiveFooter.jsx";
-import {
-  movieTitle,
-  releaseDate,
-} from "../movie_details.js";
-import { formatAllDate } from "./services/date_formatter";
-import Sinossi from "./Sinossi"
+import { movieTitle, descriptionTextDate } from "../movie_details.js";
+import Sinossi from "./Sinossi";
+import { useDateContext } from "./contexts/DateContext";
 
 const locandina_vert = new URL(
-  `./img/${import.meta.env.VITE_BASE_PATH}-vert.webp`,
+  `./img/${import.meta.env.VITE_BASE_PATH}-vert.jpg`,
   import.meta.url
 ).href;
 const locandina_orizz = new URL(
-  `./img/${import.meta.env.VITE_BASE_PATH}-orizz.webp`,
+  `./img/${import.meta.env.VITE_BASE_PATH}-orizz.jpg`,
   import.meta.url
 ).href;
 
 const ShowElements = () => {
   const [isExpanded, setIsExpanded] = useState(false);
-  const currentDate = new Date();
+  const { currentDate } = useDateContext();
   const CurrentFormattedDate = format(currentDate, "yyyy-MM-dd");
   const { location, requestLocation } = useUserLocation();
 
@@ -73,7 +70,6 @@ const ShowElements = () => {
   return (
     <main className="d-flex flex-column">
       <div className="flex flex-col lg:flex-row">
-       
         <header className="w-full bg-zinc-900 flex lg:pb-24 justify-center items-center lg:items-start lg:p-8 lg:px-12 h-full lg:h-screen lg:fixed lg:w-1/4 lg:overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none']">
           <div className="w-full">
             <img
@@ -86,13 +82,16 @@ const ShowElements = () => {
               className="hidden lg:block w-full h-full shadow-lg mx-auto"
               style={{ objectFit: "cover" }}
             />
-            <h1 className="text-zinc-100 font-bold px-7 text-center text-3xl mt-3 mb-2 lg:text-4xl lg:text-left lg:mb-5 uppercase leading-none">
+            <h1 className="text-zinc-100 font-bold px-7 text-center text-3xl mt-3 mb-2 lg:text-4xl lg:text-left lg:mb-5 uppercase leading-none whitespace-pre-line">
               {movieTitle}
             </h1>
-            <p className="text-white text-center mb-2 w-full uppercase text-regular-it">
-              {formatAllDate(releaseDate).info}
+            <p className="text-center mb-2 w-full uppercase font-semibold px-4">
+              <span className="text-white block">Dal 28 agosto al cinema</span>
+              <span className="text-yellow-400 block">in anteprima 9 e 10 agosto</span>
             </p>
-            <Sinossi isExpanded={isExpanded} setIsExpanded={setIsExpanded} />
+            <div className="mx-4">
+              <Sinossi isExpanded={isExpanded} setIsExpanded={setIsExpanded} />
+            </div>
           </div>
         </header>
 

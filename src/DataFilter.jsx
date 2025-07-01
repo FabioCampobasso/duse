@@ -1,11 +1,13 @@
 import React, { useState, useEffect, useRef } from "react";
 import { format, addDays, isBefore, startOfDay } from "date-fns";
 import { it } from "date-fns/locale";
+import { useDateContext } from "./contexts/DateContext";
 
 function DateFilter({ selectedDate, handleDateChange }) {
   const [dates, setDates] = useState([]);
   const containerRef = useRef(null); // useRef per ottenere il riferimento al contenitore
-  const today = startOfDay(new Date());
+  const { currentDate } = useDateContext();
+  const today = startOfDay(currentDate);
 
   useEffect(() => {
     const newDates = Array.from({ length: 81 }, (_, index) =>
@@ -59,7 +61,7 @@ function DateFilter({ selectedDate, handleDateChange }) {
               : "text-zinc-500"
           } text-regular border-1 ${
             isSelectedDate(date)
-              ? "border-x-2 border-x-white bg-rose-600 text-white text-bold"
+              ? "border-x-2 border-x-white bg-[#4488a4] text-white text-bold"
               : "border-l-slate-200"
           }`}
         >

@@ -1,6 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300;1,400;1,500;1,700;1,900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ShowPreview specific styles */
+.preview-compact-line {
+  line-height: 1.5;
+}
+
+.preview-sinossi {
+  font-size: 0.95rem;
+}
 
 html {
   background-color: #18181b; /* Sets the background color to a dark blue-grey */
@@ -9,6 +20,7 @@ html {
 
 body {
   background-color: #18181b;
+  font-family: 'Roboto', sans-serif;
 }
 
 .bg-gray{
@@ -218,8 +230,6 @@ footer {
 
 .m-sinossi {
   font-size: 0.85rem;
-  padding-left: 1.6rem;
-  padding-right: 1.6rem;
 }
 
 .m-sinossi-share {

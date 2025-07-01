@@ -1,15 +1,17 @@
-import React, { useState } from 'react';
+import React from "react";
 import ShowElements from "./ShowElements";
 import ShowPreview from "./ShowPreview";
+import { releasePreviewDate } from "../movie_details.js";
+import { useDateContext } from "./contexts/DateContext";
 
 function FirstPage() {
-  const [showElements, setShowElements] = useState(true); // false or true
+  const { currentDate } = useDateContext();
+  const [day, month, year] = releasePreviewDate.split(".");
+  const release = new Date(year, month - 1, day);
 
-  return (
-    <div>
-      {showElements ? <ShowElements /> : <ShowPreview />}
-    </div>
-  );
+  const showElements = currentDate >= release;
+
+  return <div>{showElements ? <ShowElements /> : <ShowPreview />}</div>;
 }
 
 export default FirstPage;

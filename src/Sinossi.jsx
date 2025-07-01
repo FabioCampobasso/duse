@@ -4,7 +4,7 @@ import { sinossiShort, sinossiRest } from "../movie_details.js";
 const Sinossi = ({ isExpanded, setIsExpanded }) => (
   <div>
     <p className="text-zinc-100 text-justify m-sinossi text-regular correct-sillab-justify mb-4">
-      <span className="correct-sillab-justify">{sinossiShort}</span>
+      <span className="correct-sillab-justify  ">{sinossiShort}</span>
       <span className="lg:hidden">
         {!isExpanded && (
           <button

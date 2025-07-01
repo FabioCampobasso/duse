@@ -1,39 +1,43 @@
 import React, { useState } from "react";
 import {
-  sinossiShort,
-  sinossiRest,
   movieTitle,
-  releaseDate,
-  detailsCast
+  releasePreviewDate,
+  descriptionTextDate,
+  detailsCast,
+  fullSinossi,
 } from "../movie_details.js";
 import { formatAllDate } from "./services/date_formatter";
-import { setReminder } from './services/calendar_service';
+import { setReminder } from "./services/calendar_service";
 import ResponsiveFooter from "./ResponsiveFooter.jsx";
-import { ChevronLeft, ChevronRight, Bell } from 'lucide-react';
-import Sinossi from "./Sinossi"
+import { ChevronLeft, ChevronRight, Bell } from "lucide-react";
 
 function ShowPreview() {
-  const [isExpanded, setIsExpanded] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [touchStart, setTouchStart] = useState(0);
+  const [touchEnd, setTouchEnd] = useState(0);
 
   const locandina_vert = new URL(
-    `/img-test/${import.meta.env.VITE_BASE_PATH}-vert.jpg`,
+    `./img/${import.meta.env.VITE_BASE_PATH}-vert.jpg`,
     import.meta.url
   ).href;
   const locandina_orizz = new URL(
-    `/img-test/${import.meta.env.VITE_BASE_PATH}-orizz.jpg`,
+    `./img/${import.meta.env.VITE_BASE_PATH}-orizz.jpg`,
     import.meta.url
   ).href;
 
   const slides = [
-    { id: 1, image: "https://placehold.co/600x400" },
-    { id: 2, image: "https://placehold.co/1200x400" },
-    { id: 3, image: "https://placehold.co/1200x400" },
-    { id: 4, image: "https://placehold.co/200x1200" },
+    { id: 1, image: new URL("./img/cast/1.png", import.meta.url).href },
+    { id: 2, image: new URL("./img/cast/2.png", import.meta.url).href },
+    { id: 3, image: new URL("./img/cast/3.png", import.meta.url).href },
+    { id: 4, image: new URL("./img/cast/4.png", import.meta.url).href },
+    { id: 5, image: new URL("./img/cast/5.png", import.meta.url).href },
+    { id: 6, image: new URL("./img/cast/6.png", import.meta.url).href },
+    { id: 7, image: new URL("./img/cast/7.png", import.meta.url).href },
+    { id: 8, image: new URL("./img/cast/8.png", import.meta.url).href },
   ];
 
   const handleSetReminder = () => {
-    setReminder(formatAllDate(releaseDate).reminder, () => {});
+    setReminder(formatAllDate(releasePreviewDate).reminder, () => {});
   };
 
   const nextSlide = () => {
@@ -44,58 +48,95 @@ function ShowPreview() {
     setCurrentSlide((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
   };
 
+  const handleTouchStart = (e) => {
+    setTouchEnd(null);
+    setTouchStart(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchMove = (e) => {
+    e.preventDefault();
+    setTouchEnd(e.targetTouches[0].clientX);
+  };
+
+  const handleTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+    const distance = touchStart - touchEnd;
+    const isLeftSwipe = distance > 50;
+    const isRightSwipe = distance < -50;
+
+    if (isLeftSwipe) {
+      nextSlide();
+    }
+    if (isRightSwipe) {
+      prevSlide();
+    }
+  };
+
   return (
-    <main className="d-flex flex-column">
-      <div className="flex flex-col lg:flex-row">
-        <header className="w-full bg-zinc-900 flex lg:pb-24 justify-center items-center lg:items-start lg:p-8 lg:px-12 h-full lg:h-screen lg:fixed lg:w-1/4 lg:overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none'] min-width-custom">
-          <div className="w-full">
-            <img
-              src={locandina_orizz}
-              className="w-full h-full shadow-lg mx-auto mt-1 lg:hidden"
-              style={{ objectFit: "cover" }}
-            />
+    <main className="min-h-screen bg-zinc-900">
+      <div className="lg:flex lg:min-h-screen">
+        <div className="lg:bg-black lg:flex lg:flex-col lg:items-center lg:justify-center lg:p-8 lg:sticky lg:top-0 lg:h-screen lg:w-auto">
+          <img
+            src={locandina_orizz}
+            className="w-full lg:hidden"
+            style={{ objectFit: "cover" }}
+          />
+          <div className="hidden lg:flex lg:flex-col lg:items-start lg:gap-4 lg:max-w-md">
+            <h1 className="text-zinc-100 font-bold text-4xl uppercase leading-none w-full">
+              Tutta Colpa del Rock
+            </h1>
+            <p className="uppercase font-semibold text-xl leading-tight w-full">
+              <span className="text-white block">Dal 28 agosto al cinema</span>
+              <span className="text-yellow-400 block">in anteprima 9 e 10 agosto</span>
+            </p>
             <img
               src={locandina_vert}
-              className="hidden lg:block w-full h-full shadow-lg mx-auto max-width-custom"
-              style={{ objectFit: "cover" }}
+              className="lg:h-[75vh] lg:w-full lg:object-contain lg:object-left"
             />
-            <h1 className="text-zinc-100 font-bold px-7 text-center text-3xl mt-3 mb-2 lg:text-4xl lg:text-left lg:mb-5 uppercase leading-none">
-              {movieTitle}
-            </h1>
-            <p className="text-white text-center mb-2 w-full uppercase text-regular-it">
-              {formatAllDate(releaseDate).info}
-            </p>
-            <div className="lg:block pt-1 pb-6 px-7 lg:px-0 lg:pb-12 ">
-              <Sinossi isExpanded={isExpanded} setIsExpanded={setIsExpanded} />
-              <button 
-  onClick={handleSetReminder}
-  className="bg-rose-600 text-white p-2 text-bold w-full rounded-xl mt-3 flex items-center justify-center gap-2"
->
-<Bell size={16} className="bell-animate" /> 
-  <span>Ricordamelo!</span>
-</button>
-            </div>
           </div>
-        </header>
+        </div>
 
-        <div className="w-full lg:ml-[25%]  flex flex-col">
-          <div className="p-8 lg:p-24 lg:pt-8 bg-zinc-300 min-h-[50vh] lg:min-h-screen">
-            <h1 className=" bg-zinc-600 text-zinc-100 text-bold text-lg lg:text-2xl text-center mb-1 rounded-lg">
-              REGIA
-            </h1>
-            <h1 className="text-zinc-600 text-justify correct-sillab-justify mb-4 mt-2 text-center text-lg text-bold">
-            Gabriele Muccino
-            </h1>
-            <h1 className="bg-zinc-600 text-zinc-100 text-bold text-lg lg:text-2xl text-center mb-4 rounded-lg">
-              IL CAST
-            </h1>
-            <div className="relative max-w-2xl mx-auto aspect-[4/3] overflow-hidden rounded-lg">
-              <div className="absolute inset-0">
+        <div className="px-4 py-4 lg:flex-1 lg:p-14 xl:px-32 lg:m-3">
+          <h1 className="text-zinc-100 font-bold text-center text-3xl mb-3 lg:hidden uppercase leading-none whitespace-pre-line">
+            {movieTitle}
+          </h1>
+          <p className="text-center mb-4 lg:hidden w-full uppercase font-semibold text-lg leading-tight">
+            <span className="text-white block">Dal 28 agosto al cinema</span>
+            <span className="text-yellow-400 block">in anteprima 9 e 10 agosto</span>
+          </p>
+          <button
+            onClick={handleSetReminder}
+            className="bg-[#4488a4] text-white p-2 text-bold w-full rounded-xl mt-3 mb-6 flex items-center justify-center gap-2 lg:hidden"
+          >
+            <Bell size={16} className="bell-animate" />
+            <span>Ricordamelo!</span>
+          </button>
+
+          <div className="text-left mb-10 text-zinc-100 lg:mb-12">
+            <p className="text-base lg:text-lg preview-compact-line mb-4">
+              <span className="font-bold">Regia:</span> Andrea Jublin
+            </p>
+            <p className="text-base lg:text-lg preview-compact-line">
+              <span className="font-bold">Cast:</span>{" "}
+              <span className="capitalize lowercase">{detailsCast}</span>
+            </p>
+          </div>
+
+          <div className="mb-12">
+            <div className="relative max-w-2xl mx-auto aspect-[3/2] overflow-hidden rounded-lg">
+              <div
+                className="absolute inset-0"
+                onTouchStart={handleTouchStart}
+                onTouchMove={handleTouchMove}
+                onTouchEnd={handleTouchEnd}
+              >
                 {slides.map((slide, index) => (
                   <div
                     key={slide.id}
                     className="absolute w-full h-full transition-transform duration-500 ease-in-out"
-                    style={{ transform: `translateX(${100 * (index - currentSlide)}%)` }}
+                    style={{
+                      transform: `translateX(${100 * (index - currentSlide)}%)`,
+                    }}
                   >
                     <img
                       src={slide.image}
@@ -105,20 +146,20 @@ function ShowPreview() {
                   </div>
                 ))}
               </div>
-              
+
               <button
                 onClick={prevSlide}
                 className="absolute left-0 top-1/2 -translate-y-1/2 text-white h-full px-2"
               >
-                <ChevronLeft/>
+                <ChevronLeft />
               </button>
               <button
                 onClick={nextSlide}
                 className="absolute right-0 top-1/2 -translate-y-1/2 text-white h-full px-2"
               >
-               <ChevronRight/>
+                <ChevronRight />
               </button>
-              
+
               <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
                 {slides.map((_, index) => (
                   <button
@@ -131,12 +172,17 @@ function ShowPreview() {
                 ))}
               </div>
             </div>
-            <h1 className="text-zinc-700 text-justify  correct-sillab-justify mt-4 text-center text-md text-bold">
-              {detailsCast}
-            </h1>
           </div>
-          <ResponsiveFooter />
+
+          <div className="mt-8 mb-12">
+            <p className="text-zinc-300 preview-sinossi leading-relaxed text-justify preview-compact-line">
+              {fullSinossi}
+            </p>
+          </div>
         </div>
+      </div>
+      <div className="lg:hidden">
+        <ResponsiveFooter />
       </div>
     </main>
   );

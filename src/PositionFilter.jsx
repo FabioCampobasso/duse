@@ -77,7 +77,7 @@ const PositionFilter = ({ searchCity, onCityChange, location, requestLocation, o
           <ul className="list-group absolute w-full top-full bg-white shadow-lg">
             {!location && (
               <li
-                className="bg-rose-600 list-group-item text-zinc-200 cursor-pointer border-rose-600 font-bold py-2 pl-3 lg:pl-5 text-sm lg:text-lg"
+                className="bg-[#4488a4] list-group-item text-zinc-200 cursor-pointer border-[#4488a4] font-bold py-2 pl-3 lg:pl-5 text-sm lg:text-lg"
                 onClick={handleRequestLocationClick}
                 onMouseDown={(e) => e.preventDefault()}
               >
