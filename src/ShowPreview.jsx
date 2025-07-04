@@ -265,6 +265,7 @@ function ShowPreview() {
             id={`reminder-button-${movieTitle.replace(/\s+/g, '-').toLowerCase()}`}
             onClick={handleSetReminder}
             className="bg-[#4488a4] text-white p-2 text-bold w-full rounded-xl mt-3 mb-6 flex items-center justify-center gap-2"
+            data-movie-path={`/${window.location.pathname.substring(1)}`}
           >
             <Bell size={16} className="bell-animate" />
             <span>Ricordamelo!</span>
