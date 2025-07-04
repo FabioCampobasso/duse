@@ -3,11 +3,11 @@ import { useSearchParams, Link } from "react-router-dom";
 import { format, addDays } from "date-fns";
 import { it } from "date-fns/locale";
 import { searchNearestCinemas } from "./services/api";
-import { sinossiShort, sinossiRest } from "../movie_details.js";
+import { sinossiShort, sinossiRest, locandinaOrizzontale } from "../movie_details.js";
 
 function SharePage() {
   const locandina_orizz = new URL(
-    `./img/${import.meta.env.VITE_BASE_PATH}-orizz.jpg`,
+    `./img/${locandinaOrizzontale}`,
     import.meta.url
   ).href;
   const [searchParams] = useSearchParams();
@@ -74,7 +74,21 @@ function SharePage() {
   };
 
   useEffect(() => {
-    if (!lat || !lon || !date || !movieTitle) return;
+    // Verifica che tutti i parametri siano presenti e validi
+    if (!lat || !lon || !date || !movieTitle) {
+      console.log("Parametri mancanti:", { lat, lon, date, movieTitle });
+      setLoading(false);
+      return;
+    }
+
+    // Verifica che lat e lon siano numeri validi
+    const latNum = parseFloat(lat);
+    const lonNum = parseFloat(lon);
+    if (isNaN(latNum) || isNaN(lonNum)) {
+      console.error("Coordinate non valide:", { lat, lon });
+      setLoading(false);
+      return;
+    }
 
     setSelectedDate(date);
     fetchCinemas(lat, lon, date);
@@ -117,11 +131,16 @@ function SharePage() {
           {formatDateExtended(date)}?
         </h1>
         <div className="bg-zinc-100 rounded-xl overflow-hidden">
-          <img
-            src={locandina_orizz}
-            alt={movieTitle}
-            className="w-full h-48 object-cover"
-          />
+          <div className="relative w-full h-48">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/P1S-tdHk1mY"
+              title="Tutta Colpa del Rock - Trailer"
+              className="w-full h-full"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          </div>
           <div className="p-6 pt-3">
             <h1 className="text-2xl font-bold text-zinc-700 mb-2 uppercase">
               {movieTitle}
@@ -132,7 +151,7 @@ function SharePage() {
                 {!isExpanded && (
                   <button
                     onClick={() => setIsExpanded(true)}
-                    className="text-rose-600 ml-1 font-medium inline text-bold"
+                    className="text-zinc-500 ml-1 font-medium inline text-bold"
                   >
                     ...Mostra altro
                   </button>
@@ -144,7 +163,7 @@ function SharePage() {
                   {isExpanded && (
                     <button
                       onClick={() => setIsExpanded(false)}
-                      className="text-rose-600 ml-1 font-medium inline lg:hidden text-bold"
+                      className="text-zinc-500 ml-1 font-medium inline lg:hidden text-bold"
                     >
                       Mostra meno
                     </button>

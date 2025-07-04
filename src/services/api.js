@@ -1,9 +1,11 @@
 const API_KEY = import.meta.env.VITE_API_KEY;
 
-// Gestione automatica DEV/PROD basata su NODE_ENV
-const API_URL = import.meta.env.MODE === 'production' 
-  ? import.meta.env.VITE_API_URL_PROD 
-  : import.meta.env.VITE_API_URL_DEV || '/api'; 
+// Recupera entrambi i valori
+const API_URL_DEV = import.meta.env.VITE_API_URL_DEV || '/api';
+const API_URL_PROD = import.meta.env.VITE_API_URL_PROD;
+
+// Gestione manuale: cambia questa riga per scegliere quale URL usare
+const API_URL = API_URL_DEV; // Cambia in API_URL_PROD per usare produzione 
 
 export const searchNearestCinemas = async (searchParams) => {
   try {

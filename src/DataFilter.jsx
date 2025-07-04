@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import { format, addDays, isBefore, startOfDay } from "date-fns";
 import { it } from "date-fns/locale";
 import { useDateContext } from "./contexts/DateContext";
@@ -6,29 +6,44 @@ import { useDateContext } from "./contexts/DateContext";
 function DateFilter({ selectedDate, handleDateChange }) {
   const [dates, setDates] = useState([]);
   const containerRef = useRef(null); // useRef per ottenere il riferimento al contenitore
-  const { currentDate } = useDateContext();
-  const today = startOfDay(currentDate);
+  const { currentDate, positionDate } = useDateContext();
+  const today = useMemo(() => startOfDay(currentDate), [currentDate]);
 
   useEffect(() => {
+    const centerDate = positionDate || today;
     const newDates = Array.from({ length: 81 }, (_, index) =>
-      format(addDays(new Date(selectedDate), index - 41), "yyyy-MM-dd")
+      format(addDays(centerDate, index - 40), "yyyy-MM-dd")
     );
     setDates(newDates);
-  }, []);
+  }, [positionDate, today]);
 
   useEffect(() => {
-    if (containerRef.current) {
-      const children = Array.from(containerRef.current.children);
-      const selectedIndex = children.findIndex(
-        (child) => child.value === format(new Date(selectedDate), "yyyy-MM-dd")
-      );
-      if (selectedIndex >= 0) {
-        const selectedElement = children[selectedIndex];
-        containerRef.current.scrollLeft =
-          selectedElement.offsetLeft -
-          containerRef.current.offsetWidth / 2 +
-          selectedElement.offsetWidth / 2;
-      }
+    if (containerRef.current && dates.length > 0) {
+      // Small delay to ensure DOM is fully rendered
+      setTimeout(() => {
+        const container = containerRef.current;
+        if (!container) return;
+        
+        const children = Array.from(container.children);
+        const selectedIndex = children.findIndex(
+          (child) => child.value === format(new Date(selectedDate), "yyyy-MM-dd")
+        );
+        
+        if (selectedIndex >= 0) {
+          const selectedElement = children[selectedIndex];
+          const containerWidth = container.offsetWidth;
+          const elementWidth = selectedElement.offsetWidth;
+          const elementLeft = selectedElement.offsetLeft;
+          
+          // Calculate scroll position to center the element
+          const scrollPosition = elementLeft - (containerWidth / 2) + (elementWidth / 2);
+          
+          container.scrollTo({
+            left: scrollPosition,
+            behavior: 'smooth'
+          });
+        }
+      }, 100);
     }
   }, [selectedDate, dates]);
 
@@ -42,9 +57,9 @@ function DateFilter({ selectedDate, handleDateChange }) {
 
   const scrollableStyle = {
     display: "flex",
-    justifyContent: "center",
-    overflowX: "scroll",
+    overflowX: "auto",
     whiteSpace: "nowrap",
+    scrollBehavior: "smooth",
   };
 
   return (

@@ -70,7 +70,7 @@ const PositionFilter = ({ searchCity, onCityChange, location, requestLocation, o
           value={searchCity}
           onChange={handleInputChange}
           onFocus={() => setIsFocused(true)}
-          className="rounded-lg w-full p-2   lg:!pl-5  bg-zinc-700 text-white border-input-landing placeholder-white text-sm lg:text-xl "
+          className="rounded-lg w-full p-2   lg:!pl-5  bg-zinc-700 text-white border-2 border-yellow-400 placeholder-white text-sm lg:text-xl "
           placeholder={location ? "➤ La tua posizione" : "Inserisci città e scopri il cinema più vicino a te"}
         />
         {isFocused && (

@@ -9,7 +9,7 @@ const Sinossi = ({ isExpanded, setIsExpanded }) => (
         {!isExpanded && (
           <button
             onClick={() => setIsExpanded(true)}
-            className="text-rose-600 ml-1 font-medium inline text-bold"
+            className="text-[#4488a4] ml-1 font-medium inline text-bold"
           >
             ...Mostra altro
           </button>
@@ -21,7 +21,7 @@ const Sinossi = ({ isExpanded, setIsExpanded }) => (
           {isExpanded && (
             <button
               onClick={() => setIsExpanded(false)}
-              className="text-rose-600 ml-1 font-medium inline lg:hidden text-bold"
+              className="text-[#4488a4] ml-1 font-medium inline lg:hidden text-bold"
             >
               Mostra meno
             </button>

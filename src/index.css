@@ -13,6 +13,20 @@
   font-size: 0.95rem;
 }
 
+/* Play button animation */
+@keyframes playPulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.play-pulse {
+  animation: playPulse 2s ease-in-out infinite;
+}
+
 html {
   background-color: #18181b; /* Sets the background color to a dark blue-grey */
 }

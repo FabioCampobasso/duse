@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { releasePreviewDate, releaseDate } from '../../movie_details.js';
 
 const DateContext = createContext();
 
@@ -13,6 +14,43 @@ export const useDateContext = () => {
 export const DateProvider = ({ children }) => {
   const [currentDate, setCurrentDate] = useState(new Date());
   const [isDebugMode] = useState(() => import.meta.env.VITE_DEBUG_MODE === 'true');
+  const [previewMode, setPreviewMode] = useState(() => import.meta.env.VITE_PREVIEW_MODE === 'true');
+
+  // Parse dates from movie_details
+  const parseDate = (dateString) => {
+    const [day, month, year] = dateString.split('.');
+    return new Date(year, month - 1, day);
+  };
+
+  const previewDate = parseDate(releasePreviewDate);
+  const releaseDateParsed = parseDate(releaseDate);
+
+  // Calculate position date based on current date
+  const getPositionDate = () => {
+    const today = isDebugMode ? currentDate : new Date();
+    
+    // Add one day margin after preview date
+    const previewDatePlusMargin = new Date(previewDate);
+    previewDatePlusMargin.setDate(previewDatePlusMargin.getDate() + 2); // +2 days from preview (9th -> 11th)
+    
+    if (today < previewDate) {
+      // Before preview: position on preview date
+      return previewDate;
+    } else if (today >= previewDatePlusMargin && today < releaseDateParsed) {
+      // After preview + margin and before release: position on release date
+      return releaseDateParsed;
+    } else {
+      // Either in the margin period or after release: use current date
+      return today;
+    }
+  };
+  
+  // Recalculate position date when currentDate changes
+  const [positionDate, setPositionDate] = useState(getPositionDate());
+  
+  useEffect(() => {
+    setPositionDate(getPositionDate());
+  }, [currentDate, isDebugMode]);
 
   // Reset to actual date when component mounts
   useEffect(() => {
@@ -33,9 +71,14 @@ export const DateProvider = ({ children }) => {
 
   const value = {
     currentDate,
+    positionDate,
     setDebugDate,
     resetToToday,
-    isDebugMode
+    isDebugMode,
+    previewDate,
+    releaseDateParsed,
+    previewMode,
+    setPreviewMode
   };
 
   return (

@@ -6,7 +6,7 @@ import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 
 export const DebugDatePicker = () => {
-  const { currentDate, setDebugDate, resetToToday, isDebugMode } = useDateContext();
+  const { currentDate, setDebugDate, resetToToday, isDebugMode, previewMode, setPreviewMode } = useDateContext();
   const [isOpen, setIsOpen] = useState(false);
 
   if (!isDebugMode) {
@@ -14,23 +14,29 @@ export const DebugDatePicker = () => {
   }
 
   return (
-    <div className="fixed bottom-3 left-1/2 transform -translate-x-1/2 z-50 w-[90vw]">
+    <div className="fixed bottom-3 left-1/2 transform -translate-x-1/2 z-50 w-[90vw] max-w-md">
       <div className="bg-gray-800 text-white p-3 rounded shadow-lg w-full">
-        <p className="text-xs text-gray-300 mb-2 text-center">Seleziona la data per vedere il comportamento dell'applicazione nelle diverse date</p>
-        <div className="flex items-center gap-2">
-          <input
-            type="text"
-            value={format(currentDate, 'dd/MM/yyyy', { locale: it })}
-            onClick={() => setIsOpen(!isOpen)}
-            readOnly
-            className="bg-gray-700 text-white px-3 py-2 rounded text-sm cursor-pointer hover:bg-gray-600 transition-colors flex-1"
-            placeholder="Seleziona data"
-          />
+        <p className="text-xs text-gray-300 mb-2 text-center">Debug Mode</p>
+        <div className="flex flex-col sm:flex-row items-stretch gap-2">
+          <div className="flex-1">
+            <input
+              type="text"
+              value={format(currentDate, 'dd/MM/yyyy', { locale: it })}
+              onClick={() => setIsOpen(!isOpen)}
+              readOnly
+              className="w-full bg-gray-700 text-white px-3 py-2 rounded text-sm cursor-pointer hover:bg-gray-600 transition-colors"
+              placeholder="Seleziona data"
+            />
+          </div>
           <button
-            onClick={resetToToday}
-            className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors text-sm"
+            onClick={() => setPreviewMode(!previewMode)}
+            className={`px-4 py-2 rounded text-sm font-semibold transition-colors whitespace-nowrap ${
+              previewMode 
+                ? 'bg-yellow-600 hover:bg-yellow-700' 
+                : 'bg-green-600 hover:bg-green-700'
+            }`}
           >
-            Oggi
+            {previewMode ? '🎬 Preview' : '🎟️ Cinema'}
           </button>
         </div>
         {isOpen && (

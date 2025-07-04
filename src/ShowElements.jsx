@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import ShowFilter from "./ShowFilter.jsx";
 import ShowCard from "./ShowCard.jsx";
 import useData from "./ReadData.jsx";
@@ -6,7 +6,7 @@ import useUserLocation from "./UserLocation.jsx";
 import citiesData from "../cities_coord.json";
 import { format } from "date-fns";
 import ResponsiveFooter from "./ResponsiveFooter.jsx";
-import { movieTitle, descriptionTextDate } from "../movie_details.js";
+import { movieTitle, descriptionTextDate, locandinaOrizzontale } from "../movie_details.js";
 import Sinossi from "./Sinossi";
 import { useDateContext } from "./contexts/DateContext";
 
@@ -15,14 +15,14 @@ const locandina_vert = new URL(
   import.meta.url
 ).href;
 const locandina_orizz = new URL(
-  `./img/${import.meta.env.VITE_BASE_PATH}-orizz.jpg`,
+  `./img/${locandinaOrizzontale}`,
   import.meta.url
 ).href;
 
 const ShowElements = () => {
   const [isExpanded, setIsExpanded] = useState(false);
-  const { currentDate } = useDateContext();
-  const CurrentFormattedDate = format(currentDate, "yyyy-MM-dd");
+  const { positionDate } = useDateContext();
+  const CurrentFormattedDate = format(positionDate, "yyyy-MM-dd");
   const { location, requestLocation } = useUserLocation();
 
   // Stati per la ricerca e i filtri
@@ -31,6 +31,11 @@ const ShowElements = () => {
   const [selectedDate, setSelectedDate] = useState(CurrentFormattedDate);
   const [selectedDistance, setSelectedDistance] = useState(100);
   const [searchParams, setSearchParams] = useState(null);
+
+  // Update selectedDate when positionDate changes
+  useEffect(() => {
+    setSelectedDate(format(positionDate, "yyyy-MM-dd"));
+  }, [positionDate]);
 
   // Hook per i dati con i parametri di ricerca
   const { data, loading, error } = useData(searchParams);
@@ -72,16 +77,28 @@ const ShowElements = () => {
       <div className="flex flex-col lg:flex-row">
         <header className="w-full bg-zinc-900 flex lg:pb-24 justify-center items-center lg:items-start lg:p-8 lg:px-12 h-full lg:h-screen lg:fixed lg:w-1/4 lg:overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none']">
           <div className="w-full">
-            <img
-              src={locandina_orizz}
-              className="w-full h-full shadow-lg mx-auto mt-1 lg:hidden"
-              style={{ objectFit: "cover" }}
-            />
-            <img
-              src={locandina_vert}
-              className="hidden lg:block w-full h-full shadow-lg mx-auto"
-              style={{ objectFit: "cover" }}
-            />
+            {/* Mobile YouTube embed */}
+            <div className="relative w-full aspect-video lg:hidden shadow-lg">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/P1S-tdHk1mY"
+                title="Tutta Colpa del Rock - Trailer"
+                className="w-full h-full"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+              />
+            </div>
+            {/* Desktop YouTube embed */}
+            <div className="hidden lg:block relative w-full aspect-video shadow-lg rounded-lg overflow-hidden">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/P1S-tdHk1mY"
+                title="Tutta Colpa del Rock - Trailer"
+                className="w-full h-full"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+              />
+            </div>
             <h1 className="text-zinc-100 font-bold px-7 text-center text-3xl mt-3 mb-2 lg:text-4xl lg:text-left lg:mb-5 uppercase leading-none whitespace-pre-line">
               {movieTitle}
             </h1>
