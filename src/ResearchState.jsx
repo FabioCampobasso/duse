@@ -25,7 +25,7 @@ const ResearchState = ({ loading, error, cinemas, cinemasForDate, isEmpty }) => 
   if (cinemas === null || cinemas === undefined) {
     return (
       <div className="d-flex flex-column align-items-center p-6 m-8 lg:h-screen">
-        <h2 className="text-con-bold text-rose-600 text-center text-xl lg:text-3xl text-nowrap lg:mt-40">
+        <h2 className="text-con-bold text-[#4488a4] text-center text-xl lg:text-3xl text-nowrap lg:mt-40">
           CERCA IL CINEMA PIÙ VICINO A TE
         </h2>
         <img
@@ -40,7 +40,7 @@ const ResearchState = ({ loading, error, cinemas, cinemasForDate, isEmpty }) => 
   if (isEmpty(cinemasForDate)) {
     return (
       <div className="d-flex flex-column align-items-center p-6 m-8 lg:h-screen">
-        <h2 className="text-con-bold text-rose-600 text-center text-xl lg:text-3xl text-nowrap lg:mt-40">
+        <h2 className="text-con-bold text-[#4488a4] text-center text-xl lg:text-3xl text-nowrap lg:mt-40">
           NON HO TROVATO CINEMA
         </h2>
         <img
