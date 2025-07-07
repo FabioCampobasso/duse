@@ -130,7 +130,7 @@ const ShowCard = ({ cinemas, selectedDate, loading, error }) => {
                         id={`share-button-${index}-${cinema.name
                           .replace(/\s+/g, "-")
                           .toLowerCase()}`}
-                        className="bg-zinc-300 text-bold text-zinc-800 p-2 lg:!p- mt-2 text-xs lg:text-md rounded-pill hover:bg-[#4488a4] hover:text-zinc-100 transition-colors flex items-center"
+                        className="background-share-button text-bold text-zinc-800 p-2 lg:!p- mt-2 text-xs lg:text-md rounded-pill hover:bg-[#4488a4] hover:text-zinc-100 transition-colors flex items-center"
                         data-cinema-name={cinema.name}
                         data-selected-date={selectedDate}
                         data-movie-path={`/${window.location.pathname.substring(1)}`}

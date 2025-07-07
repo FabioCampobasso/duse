@@ -333,3 +333,7 @@ footer {
   transform-origin: top;
   display: inline-block;
 }
+
+.background-share-button{
+  background-color: #d4d4d8;
+}
