@@ -14,7 +14,6 @@ export const useDateContext = () => {
 export const DateProvider = ({ children }) => {
   const [currentDate, setCurrentDate] = useState(new Date());
   const [isDebugMode] = useState(() => import.meta.env.VITE_DEBUG_MODE === 'true');
-  const [previewMode, setPreviewMode] = useState(() => import.meta.env.VITE_PREVIEW_MODE === 'true');
 
   // Parse dates from movie_details
   const parseDate = (dateString) => {
@@ -76,9 +75,7 @@ export const DateProvider = ({ children }) => {
     resetToToday,
     isDebugMode,
     previewDate,
-    releaseDateParsed,
-    previewMode,
-    setPreviewMode
+    releaseDateParsed
   };
 
   return (

@@ -7,6 +7,53 @@ const API_URL_PROD = import.meta.env.VITE_API_URL_PROD;
 // Gestione manuale: cambia questa riga per scegliere quale URL usare
 const API_URL = API_URL_PROD; // Cambia in API_URL_PROD per usare produzione
 
+// Funzione helper per costruire URL API
+const buildApiUrl = (endpoint) => `${API_URL}${endpoint}`;
+
+// API per verificare la visibilità degli showtimes
+export const getShowtimesVisibility = async (filmIdentifier) => {
+  try {
+    const response = await fetch(buildApiUrl(`/films/${filmIdentifier}/showtimes-visibility`));
+    const data = await response.json();
+    
+    if (response.ok) {
+      return { success: true, showShowtimes: data.show_showtimes };
+    } else {
+      console.error('Errore API:', data.error);
+      return { success: false, showShowtimes: false, error: data.error };
+    }
+  } catch (error) {
+    console.error('Errore di rete:', error);
+    return { success: false, showShowtimes: false, error: error.message };
+  }
+};
+
+// API per aggiornare la visibilità degli showtimes (se necessario in futuro)
+export const updateShowtimesVisibility = async (filmIdentifier, showShowtimes) => {
+  try {
+    const response = await fetch(buildApiUrl(`/films/${filmIdentifier}/showtimes-visibility`), {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ show_showtimes: showShowtimes })
+    });
+    
+    const data = await response.json();
+    
+    if (response.ok) {
+      return { success: true, showShowtimes: data.show_showtimes };
+    } else {
+      console.error('Errore API:', data.error);
+      return { success: false, error: data.error };
+    }
+  } catch (error) {
+    console.error('Errore di rete:', error);
+    return { success: false, error: error.message };
+  }
+};
+
+// API per cercare i cinema più vicini
 export const searchNearestCinemas = async (searchParams) => {
   try {
     console.log("Calling endpoint:", `${API_URL}/nearest_cinemas`);

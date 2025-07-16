@@ -131,11 +131,11 @@ function SharePage() {
           {formatDateExtended(date)}?
         </h1>
         <div className="bg-zinc-100 rounded-xl overflow-hidden">
-          <div className="relative w-full h-48">
+          <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
             <iframe
               src="https://www.youtube-nocookie.com/embed/P1S-tdHk1mY"
               title="Tutta Colpa del Rock - Trailer"
-              className="w-full h-full"
+              className="absolute top-0 left-0 w-full h-full"
               frameBorder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen

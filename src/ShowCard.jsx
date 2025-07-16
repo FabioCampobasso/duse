@@ -34,8 +34,8 @@ const ShowCard = ({ cinemas, selectedDate, loading, error }) => {
     console.log("Cinema object:", cinema);
 
     const shareParams = new URLSearchParams({
-      lat: cinema.lat, // Usa direttamente lat dal cinema
-      lon: cinema.long, // Usa direttamente long dal cinema
+      lat: cinema.coordinates?.lat || cinema.lat, // Accede a coordinates.lat con fallback
+      lon: cinema.coordinates?.lng || cinema.long || cinema.lng, // Accede a coordinates.lng con fallback
       date: selectedDate,
       movie: encodeURIComponent(movieTitle),
     });
@@ -136,8 +136,8 @@ const ShowCard = ({ cinemas, selectedDate, loading, error }) => {
                         data-movie-path={`/${window.location.pathname.substring(1)}`}
                         onClick={() => handleShare(cinema)}
                       >
-                        <Share className="hidden lg:block" size={20} />
-                        <Share className="lg:hidden" size={16} />
+                        <Share className="hidden lg:block click-through" size={20} />
+                        <Share className="lg:hidden click-through" size={16} />
                       </button>
                     </div>
                   </div>

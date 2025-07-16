@@ -75,7 +75,7 @@ const ShowElements = () => {
   return (
     <main className="d-flex flex-column">
       <div className="flex flex-col lg:flex-row">
-        <header className="w-full bg-zinc-900 flex lg:pb-24 justify-center items-center lg:items-start lg:p-8 lg:px-12 h-full lg:h-screen lg:fixed lg:w-1/4 lg:overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none']">
+        <header className="w-full bg-zinc-900 flex lg:pb-24 justify-center items-center lg:items-start lg:p-8 lg:px-12 h-full lg:h-screen lg:fixed lg:w-1/3 lg:overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none']">
           <div className="w-full">
             {/* Mobile YouTube embed */}
             <div className="relative w-full aspect-video lg:hidden shadow-lg">
@@ -113,7 +113,7 @@ const ShowElements = () => {
         </header>
 
         {/* Contenuto principale con filtri e risultati */}
-        <div className="w-full lg:ml-[25%] lg:w-3/4 flex flex-col">
+        <div className="w-full lg:ml-[33.333333%] lg:w-2/3 flex flex-col">
           <div className="sticky top-0 z-50">
             <ShowFilter
               location={location}

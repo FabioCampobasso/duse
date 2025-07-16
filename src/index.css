@@ -328,6 +328,10 @@ footer {
   20% { transform: rotate(0); } 
  }
 
+.click-through {
+  pointer-events: none;
+}
+
 .bell-animate {
   animation: bellShake 6s ease-in-out infinite;
   transform-origin: top;

@@ -6,7 +6,7 @@ import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 
 export const DebugDatePicker = () => {
-  const { currentDate, setDebugDate, resetToToday, isDebugMode, previewMode, setPreviewMode } = useDateContext();
+  const { currentDate, setDebugDate, resetToToday, isDebugMode } = useDateContext();
   const [isOpen, setIsOpen] = useState(false);
 
   if (!isDebugMode) {
@@ -28,16 +28,6 @@ export const DebugDatePicker = () => {
               placeholder="Seleziona data"
             />
           </div>
-          <button
-            onClick={() => setPreviewMode(!previewMode)}
-            className={`px-4 py-2 rounded text-sm font-semibold transition-colors whitespace-nowrap ${
-              previewMode 
-                ? 'bg-yellow-600 hover:bg-yellow-700' 
-                : 'bg-green-600 hover:bg-green-700'
-            }`}
-          >
-            {previewMode ? '🎬 Preview' : '🎟️ Cinema'}
-          </button>
         </div>
         {isOpen && (
           <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2">
