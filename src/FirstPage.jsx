@@ -18,7 +18,7 @@ function FirstPage() {
           setLoading(false);
         }, 5000);
 
-        // Ottieni il film identifier dal pathname (es: /dune-2 -> dune-2, /elio/ -> elio)
+        // Ottieni il film identifier dal pathname 
         const pathname = window.location.pathname;
         // Rimuovi slash iniziali e finali
         const filmIdentifier = pathname.replace(/^\/+|\/+$/g, '');
