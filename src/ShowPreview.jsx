@@ -10,7 +10,8 @@ import {
 import { formatAllDate } from "./services/date_formatter";
 import { setReminder } from "./services/calendar_service";
 import ResponsiveFooter from "./ResponsiveFooter.jsx";
-import { ChevronLeft, ChevronRight, Bell, Play, X } from "lucide-react";
+import FooterPreviewDesktop from "./FooterPreviewDesktop.jsx";
+import { ChevronLeft, ChevronRight, Bell, Play } from "lucide-react";
 
 function ShowPreview() {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -107,7 +108,7 @@ function ShowPreview() {
               </div>
             </div>
           ) : (
-            <div className="relative w-full aspect-video">
+            <div className="relative w-full aspect-video" style={{ backgroundImage: `url(${locandina_orizz})`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
               <iframe
                 src="https://www.youtube-nocookie.com/embed/P1S-tdHk1mY"
                 title="Tutta Colpa del Rock - Trailer"
@@ -116,12 +117,6 @@ function ShowPreview() {
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowFullScreen
               />
-              <button
-                onClick={() => setShowTrailer(false)}
-                className="absolute top-2 right-2 bg-black bg-opacity-70 text-white rounded-full p-2 hover:bg-opacity-90 transition-all z-10"
-              >
-                <X size={20} />
-              </button>
             </div>
           )}
         </div>
@@ -148,7 +143,7 @@ function ShowPreview() {
                 </div>
               </div>
             ) : (
-              <div className="relative w-full aspect-video rounded-lg shadow-2xl overflow-hidden">
+              <div className="relative w-full aspect-video rounded-lg shadow-2xl overflow-hidden" style={{ backgroundImage: `url(${locandina_orizz})`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
                 <iframe
                   src="https://www.youtube-nocookie.com/embed/P1S-tdHk1mY"
                   title="Tutta Colpa del Rock - Trailer"
@@ -157,12 +152,6 @@ function ShowPreview() {
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowFullScreen
                 />
-                <button
-                  onClick={() => setShowTrailer(false)}
-                  className="absolute top-3 right-3 bg-black bg-opacity-70 text-white rounded-full p-3 hover:bg-opacity-90 transition-all z-10"
-                >
-                  <X size={24} />
-                </button>
               </div>
             )}
           </div>
@@ -338,6 +327,13 @@ function ShowPreview() {
           </div>
         </div>
       </div>
+      
+      {/* Desktop Footer */}
+      <div className="hidden lg:block">
+        <FooterPreviewDesktop />
+      </div>
+      
+      {/* Mobile Footer */}
       <div className="lg:hidden">
         <ResponsiveFooter />
       </div>

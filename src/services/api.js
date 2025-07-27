@@ -14,7 +14,9 @@ const buildApiUrl = (endpoint) => `${API_URL}${endpoint}`;
 export const getShowtimesVisibility = async (filmIdentifier) => {
   try {
     const response = await fetch(
-      buildApiUrl(`/films/${filmIdentifier}/showtimes-visibility`)
+      buildApiUrl(
+        `/films/e0965604-1307-4cd6-a300-0ec403f80376/showtimes-visibility`
+      )
     );
     const data = await response.json();
 
@@ -37,7 +39,9 @@ export const updateShowtimesVisibility = async (
 ) => {
   try {
     const response = await fetch(
-      buildApiUrl(`/films/${filmIdentifier}/showtimes-visibility`),
+      buildApiUrl(
+        `/films/e0965604-1307-4cd6-a300-0ec403f80376/showtimes-visibility`
+      ),
       {
         method: "PATCH",
         headers: {

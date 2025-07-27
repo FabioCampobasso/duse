@@ -33,7 +33,7 @@ const ResponsiveFooter = () => {
       <footer className="bg-gray text-white flex flex-col items-center justify-center p-4">
         <div className="flex flex-col items-center space-y-2 mb-4">
           <a
-            href="https://drive.google.com/file/d/1U8pplYhOkltGlxwGoLRP4kkv49teKkqY/view?usp=sharing"
+            href="https://www.iubenda.com/termini-e-condizioni/45271178"
             target="_blank"
             rel="noopener noreferrer"
             className="text-regular text-xs mb-1"
@@ -41,16 +41,21 @@ const ResponsiveFooter = () => {
             Termini e Condizioni
           </a>
           <a
-            href="https://drive.google.com/file/d/1ppB8ikDnkCeIlEmu07Rl5sCfln0i3NmP/view?usp=sharing"
+            href="https://www.iubenda.com/privacy-policy/45271178"
             target="_blank"
             rel="noopener noreferrer"
             className="text-regular text-xs mb-1"
           >
             Privacy Policy
           </a>
-          <span className="text-regular text-xs whitespace-nowrap px-2">
-            Questo sito non contiene cookies
-          </span>
+          <a
+            href="https://www.iubenda.com/privacy-policy/45271178/cookie-policy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-regular text-xs mb-1"
+          >
+            Cookie Policy
+          </a>
         </div>
         <Copyright />
       </footer>
@@ -68,17 +73,16 @@ const ResponsiveFooter = () => {
           } items-center gap-4`}
         >
           <a
-            href="https://drive.google.com/file/d/1U8pplYhOkltGlxwGoLRP4kkv49teKkqY/view?usp=sharing"
+            href="https://www.iubenda.com/termini-e-condizioni/45271178"
             target="_blank"
             rel="noopener noreferrer"
             className="text-regular text-xs hover:underline"
           >
             {" "}
-            {/* Ridotta dimensione testo */}
             Termini e Condizioni
           </a>
           <a
-            href="https://drive.google.com/file/d/1ppB8ikDnkCeIlEmu07Rl5sCfln0i3NmP/view?usp=sharing"
+            href="  https://www.iubenda.com/privacy-policy/45271178 "
             target="_blank"
             rel="noopener noreferrer"
             className="text-regular text-xs hover:underline"
@@ -87,11 +91,16 @@ const ResponsiveFooter = () => {
             {/* Ridotta dimensione testo */}
             Privacy Policy
           </a>
-          <span className="text-regular text-xs whitespace-nowrap">
+          <a
+            href="https://www.iubenda.com/privacy-policy/45271178/cookie-policy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-regular text-xs hover:underline"
+          >
             {" "}
             {/* Ridotta dimensione testo */}
-            Questo sito non contiene cookies
-          </span>
+            Cookie Policy
+          </a>
           {screenSize === "large" && <Copyright />}
         </div>
         {screenSize === "medium" && (
