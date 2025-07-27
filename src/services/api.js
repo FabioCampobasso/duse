@@ -13,42 +13,50 @@ const buildApiUrl = (endpoint) => `${API_URL}${endpoint}`;
 // API per verificare la visibilità degli showtimes
 export const getShowtimesVisibility = async (filmIdentifier) => {
   try {
-    const response = await fetch(buildApiUrl(`/films/${filmIdentifier}/showtimes-visibility`));
+    const response = await fetch(
+      buildApiUrl(`/films/${filmIdentifier}/showtimes-visibility`)
+    );
     const data = await response.json();
-    
+
     if (response.ok) {
       return { success: true, showShowtimes: data.show_showtimes };
     } else {
-      console.error('Errore API:', data.error);
+      console.error("Errore API:", data.error);
       return { success: false, showShowtimes: false, error: data.error };
     }
   } catch (error) {
-    console.error('Errore di rete:', error);
+    console.error("Errore di rete:", error);
     return { success: false, showShowtimes: false, error: error.message };
   }
 };
 
 // API per aggiornare la visibilità degli showtimes (se necessario in futuro)
-export const updateShowtimesVisibility = async (filmIdentifier, showShowtimes) => {
+export const updateShowtimesVisibility = async (
+  filmIdentifier,
+  showShowtimes
+) => {
   try {
-    const response = await fetch(buildApiUrl(`/films/${filmIdentifier}/showtimes-visibility`), {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ show_showtimes: showShowtimes })
-    });
-    
+    const response = await fetch(
+      buildApiUrl(`/films/${filmIdentifier}/showtimes-visibility`),
+      {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ show_showtimes: showShowtimes }),
+      }
+    );
+
     const data = await response.json();
-    
+
     if (response.ok) {
       return { success: true, showShowtimes: data.show_showtimes };
     } else {
-      console.error('Errore API:', data.error);
+      console.error("Errore API:", data.error);
       return { success: false, error: data.error };
     }
   } catch (error) {
-    console.error('Errore di rete:', error);
+    console.error("Errore di rete:", error);
     return { success: false, error: error.message };
   }
 };

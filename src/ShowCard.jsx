@@ -115,6 +115,23 @@ const ShowCard = ({ cinemas, selectedDate, loading, error }) => {
                                 )}`}
                                 data-selected-date={selectedDate}
                                 onClick={() => {
+                                  // Meta Pixel conversion event
+                                  if (typeof fbq !== 'undefined') {
+                                    fbq('track', 'InitiateCheckout');
+                                  }
+                                  
+                                  // TikTok conversion event
+                                  if (typeof ttq !== 'undefined') {
+                                    ttq.track('InitiateCheckout');
+                                  }
+                                  
+                                  // Google Ads conversion event
+                                  if (typeof gtag !== 'undefined') {
+                                    gtag('event', 'conversion', {
+                                      'send_to': 'AW-1064965664/ToFACMuyp_caEKCs6PsD'
+                                    });
+                                  }
+                                  
                                   window.open(
                                     cinema.showtime[selectedDate][key].url,
                                     "_blank"
