@@ -26,7 +26,10 @@ export const DateProvider = ({ children }) => {
 
   // Calculate position date based on current date
   const getPositionDate = () => {
-    const today = isDebugMode ? currentDate : new Date();
+
+    const today = new Date(); // MODIFICA DATAAAAA ---- inserire qui la data: new Date('2025-08-30');-------------------------------------------------------------------------------------------------------------------------------------
+
+    console.log('Data odierna formattata:', today.toLocaleDateString('it-IT'));
     
     // Add one day margin after preview date
     const previewDatePlusMargin = new Date(previewDate);

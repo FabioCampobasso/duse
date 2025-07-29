@@ -5,7 +5,7 @@ const API_URL_DEV = import.meta.env.VITE_API_URL_DEV || "/api";
 const API_URL_PROD = import.meta.env.VITE_API_URL_PROD;
 
 // Gestione manuale: cambia questa riga per scegliere quale URL usare
-const API_URL = API_URL_PROD; // Cambia in API_URL_PROD per usare produzione
+const API_URL = API_URL_DEV; // Cambia in API_URL_PROD per usare produzione
 
 // Funzione helper per costruire URL API
 const buildApiUrl = (endpoint) => `${API_URL}${endpoint}`;

@@ -4,17 +4,22 @@ import { format, addDays } from "date-fns";
 import { it } from "date-fns/locale";
 import { searchNearestCinemas } from "./services/api";
 import { sinossiShort, sinossiRest, locandinaOrizzontale } from "../movie_details.js";
+import { Play } from "lucide-react";
+import ResponsiveFooter from "./ResponsiveFooter.jsx";
+import FooterPreviewDesktop from "./FooterPreviewDesktop.jsx";
+
+const locandina_orizz = new URL(
+  `./img/${locandinaOrizzontale}`,
+  import.meta.url
+).href;
 
 function SharePage() {
-  const locandina_orizz = new URL(
-    `./img/${locandinaOrizzontale}`,
-    import.meta.url
-  ).href;
   const [searchParams] = useSearchParams();
   const [cinemas, setCinemas] = useState([]);
   const [selectedDate, setSelectedDate] = useState("");
   const [loading, setLoading] = useState(true);
   const [isExpanded, setIsExpanded] = useState(false);
+  const [showTrailer, setShowTrailer] = useState(false);
 
   const lat = searchParams.get("lat");
   const lon = searchParams.get("lon");
@@ -113,7 +118,7 @@ function SharePage() {
             </p>
             <Link
               to="/"
-              className="inline-block bg-rose-600 text-white px-4 py-2 rounded-lg hover:bg-rose-700 transition-colors"
+              className="inline-block bg-[#4488a4] text-white px-4 py-2 rounded-lg hover:bg-[#357a8c] transition-colors"
             >
               Torna alla ricerca
             </Link>
@@ -130,16 +135,36 @@ function SharePage() {
           Ti andrebbe di vederlo <br />
           {formatDateExtended(date)}?
         </h1>
-        <div className="bg-zinc-100 rounded-xl overflow-hidden">
-          <div className="relative w-full" style={{ paddingBottom: '56.25%' }}>
-            <iframe
-              src="https://www.youtube-nocookie.com/embed/P1S-tdHk1mY"
-              title="Tutta Colpa del Rock - Trailer"
-              className="absolute top-0 left-0 w-full h-full"
-              frameBorder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
-            />
+        <div className="bg-zinc-100 rounded-xl">
+          <div className="relative w-full aspect-video overflow-hidden rounded-t-xl">
+            {!showTrailer ? (
+              <div 
+                className="relative cursor-pointer"
+                onClick={() => setShowTrailer(true)}
+              >
+                <img 
+                  src={locandina_orizz} 
+                  alt={movieTitle}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="bg-black bg-opacity-50 rounded-full p-4 play-pulse">
+                    <Play size={40} fill="white" className="text-white" />
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="relative w-full h-full" style={{ backgroundImage: `url(${locandina_orizz})`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/P1S-tdHk1mY"
+                  title="Tutta Colpa del Rock - Trailer"
+                  className="w-full h-full"
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              </div>
+            )}
           </div>
           <div className="p-6 pt-3">
             <h1 className="text-2xl font-bold text-zinc-700 mb-2 uppercase">
@@ -199,12 +224,12 @@ function SharePage() {
                       key={index}
                       className={
                         index === 0 && selectedDate === date
-                          ? "rounded-2xl overflow-hidden bg-rose-600 p-1"
+                          ? "rounded-2xl overflow-hidden bg-[#4488a4] p-1"
                           : "p-4 bg-white rounded-lg"
                       }
                     >
                       {index === 0 && selectedDate === date && (
-                        <div className="bg-rose-600 text-white text-sm text-center text-bold py-1">
+                        <div className="bg-[#4488a4] text-white text-sm text-center text-bold py-1">
                           Cinema suggerito per te
                         </div>
                       )}
@@ -263,6 +288,16 @@ function SharePage() {
             )}
           </div>
         </div>
+      </div>
+      
+      {/* Desktop Footer */}
+      <div className="hidden lg:block">
+        <FooterPreviewDesktop />
+      </div>
+      
+      {/* Mobile Footer */}
+      <div className="lg:hidden">
+        <ResponsiveFooter />
       </div>
     </div>
   );

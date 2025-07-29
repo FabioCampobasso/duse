@@ -42,7 +42,7 @@ const ShowCard = ({ cinemas, selectedDate, loading, error }) => {
 
     const shareUrl = `${window.location.origin}${
       window.location.pathname
-    }share?${shareParams.toString()}`;
+    }#/share?${shareParams.toString()}`;
 
     try {
       if (navigator.share) {

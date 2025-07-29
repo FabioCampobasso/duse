@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import {
   movieTitle,
-  releasePreviewDate,
+  releaseDate,
   descriptionTextDate,
   detailsCast,
   fullSinossi,
@@ -44,7 +44,7 @@ function ShowPreview() {
   ];
 
   const handleSetReminder = () => {
-    setReminder(formatAllDate(releasePreviewDate).reminder, () => {});
+    setReminder(formatAllDate(releaseDate).reminder, () => {});
   };
 
   const nextSlide = () => {
