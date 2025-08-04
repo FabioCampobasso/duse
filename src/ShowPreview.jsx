@@ -27,20 +27,13 @@ function ShowPreview() {
     `./img/${locandinaOrizzontale}`,
     import.meta.url
   ).href;
-  const icTutti = new URL(
-    `./img/IC-Tutti.png`,
-    import.meta.url
-  ).href;
+  const icTutti = new URL(`./img/IC-Tutti.png`, import.meta.url).href;
 
   const slides = [
     { id: 1, image: new URL("./img/cast/1.png", import.meta.url).href },
     { id: 2, image: new URL("./img/cast/2.png", import.meta.url).href },
     { id: 3, image: new URL("./img/cast/3.png", import.meta.url).href },
     { id: 4, image: new URL("./img/cast/4.png", import.meta.url).href },
-    { id: 5, image: new URL("./img/cast/5.png", import.meta.url).href },
-    { id: 6, image: new URL("./img/cast/6.png", import.meta.url).href },
-    { id: 7, image: new URL("./img/cast/7.png", import.meta.url).href },
-    { id: 8, image: new URL("./img/cast/8.png", import.meta.url).href },
   ];
 
   const handleSetReminder = () => {
@@ -79,7 +72,6 @@ function ShowPreview() {
     }
   };
 
-
   return (
     <main className="min-h-screen bg-zinc-900">
       <div className="lg:min-h-screen lg:bg-gradient-to-b lg:from-[#4488a4] lg:via-zinc-800 lg:to-[#0e181d]">
@@ -91,7 +83,7 @@ function ShowPreview() {
             style={{ objectFit: "cover" }}
           /> */}
           {!showTrailer ? (
-            <div 
+            <div
               className="relative cursor-pointer"
               onClick={() => setShowTrailer(true)}
             >
@@ -108,9 +100,16 @@ function ShowPreview() {
               </div>
             </div>
           ) : (
-            <div className="relative w-full aspect-video" style={{ backgroundImage: `url(${locandina_orizz})`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
+            <div
+              className="relative w-full aspect-video"
+              style={{
+                backgroundImage: `url(${locandina_orizz})`,
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+              }}
+            >
               <iframe
-                src="https://www.youtube-nocookie.com/embed/P1S-tdHk1mY"
+                src="https://www.youtube-nocookie.com/embed/atWVdDj5DLc"
                 title="Tutta Colpa del Rock - Trailer"
                 className="w-full h-full"
                 frameBorder="0"
@@ -126,7 +125,7 @@ function ShowPreview() {
           {/* YouTube Video */}
           <div className="mb-8">
             {!showTrailer ? (
-              <div 
+              <div
                 className="relative cursor-pointer rounded-lg shadow-2xl overflow-hidden"
                 onClick={() => setShowTrailer(true)}
               >
@@ -143,9 +142,16 @@ function ShowPreview() {
                 </div>
               </div>
             ) : (
-              <div className="relative w-full aspect-video rounded-lg shadow-2xl overflow-hidden" style={{ backgroundImage: `url(${locandina_orizz})`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
+              <div
+                className="relative w-full aspect-video rounded-lg shadow-2xl overflow-hidden"
+                style={{
+                  backgroundImage: `url(${locandina_orizz})`,
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                }}
+              >
                 <iframe
-                  src="https://www.youtube-nocookie.com/embed/P1S-tdHk1mY"
+                  src="https://www.youtube-nocookie.com/embed/atWVdDj5DLc"
                   title="Tutta Colpa del Rock - Trailer"
                   className="w-full h-full"
                   frameBorder="0"
@@ -165,7 +171,8 @@ function ShowPreview() {
               </h1>
               <div className="space-y-3 mb-6">
                 <p className="text-zinc-300 text-sm">
-                  <span className="font-bold text-white">Regia:</span> Andrea Jublin
+                  <span className="font-bold text-white">Regia:</span> Pietro
+                  Marcello
                 </p>
                 <p className="text-zinc-300 text-sm">
                   <span className="font-bold text-white">Cast:</span>{" "}
@@ -173,8 +180,9 @@ function ShowPreview() {
                 </p>
               </div>
               <div className="text-zinc-100 uppercase mb-4">
-                <p className="text-white font-normal text-2xl">DAL 28 AGOSTO AL CINEMA</p>
-                <p className="text-yellow-400 font-semibold text-xl">IN ANTEPRIMA 9 E 10 AGOSTO</p>
+                <p className="text-white font-normal text-2xl">
+                  DAL 18 SETTEMBRE AL CINEMA
+                </p>
               </div>
               <div className="flex justify-start">
                 <img src={icTutti} alt="Per tutti" className="h-6" />
@@ -183,7 +191,9 @@ function ShowPreview() {
 
             {/* Middle Column - Synopsis (3/12) */}
             <div className="col-span-3">
-              <h3 className="text-zinc-100 font-semibold text-lg mb-4">Sinossi</h3>
+              <h3 className="text-zinc-100 font-semibold text-lg mb-4">
+                Sinossi
+              </h3>
               <p className="text-zinc-300 text-xs leading-relaxed text-justify">
                 {fullSinossi}
               </p>
@@ -199,7 +209,9 @@ function ShowPreview() {
                       key={slide.id}
                       className="absolute w-full h-full transition-transform duration-500 ease-in-out"
                       style={{
-                        transform: `translateX(${100 * (index - currentSlide)}%)`,
+                        transform: `translateX(${
+                          100 * (index - currentSlide)
+                        }%)`,
                       }}
                     >
                       <img
@@ -213,12 +225,14 @@ function ShowPreview() {
 
                 <button
                   onClick={prevSlide}
-                  className="absolute left-0 top-1/2 -translate-y-1/2 text-white h-full px-2">
+                  className="absolute left-0 top-1/2 -translate-y-1/2 text-white h-full px-2"
+                >
                   <ChevronLeft />
                 </button>
                 <button
                   onClick={nextSlide}
-                  className="absolute right-0 top-1/2 -translate-y-1/2 text-white h-full px-2">
+                  className="absolute right-0 top-1/2 -translate-y-1/2 text-white h-full px-2"
+                >
                   <ChevronRight />
                 </button>
 
@@ -244,14 +258,15 @@ function ShowPreview() {
             {movieTitle}
           </h1>
           <p className="text-center mb-2 w-full uppercase font-semibold text-lg leading-tight">
-            <span className="text-white block">Dal 28 agosto al cinema</span>
-            <span className="text-yellow-400 block">in anteprima 9 e 10 agosto</span>
+            <span className="text-white block">Dal 18 settembre al cinema</span>
           </p>
           <div className="flex justify-center mb-4">
             <img src={icTutti} alt="Per tutti" className="h-5" />
           </div>
           <button
-            id={`reminder-button-${movieTitle.replace(/\s+/g, '-').toLowerCase()}`}
+            id={`reminder-button-${movieTitle
+              .replace(/\s+/g, "-")
+              .toLowerCase()}`}
             onClick={handleSetReminder}
             className="bg-[#4488a4] text-white p-2 text-bold w-full rounded-xl mt-3 mb-6 flex items-center justify-center gap-2"
             data-movie-path={`/${window.location.pathname.substring(1)}`}
@@ -262,7 +277,8 @@ function ShowPreview() {
 
           <div className="text-left mb-10 text-zinc-100">
             <p className="text-base preview-compact-line mb-4">
-              <span className="font-bold text-white">Regia:</span> Andrea Jublin
+              <span className="font-bold text-white">Regia:</span> Pietro
+              Marcello
             </p>
             <p className="text-base preview-compact-line">
               <span className="font-bold text-white">Cast:</span>{" "}
@@ -297,12 +313,14 @@ function ShowPreview() {
 
               <button
                 onClick={prevSlide}
-                className="absolute left-0 top-1/2 -translate-y-1/2 text-white h-full px-2">
+                className="absolute left-0 top-1/2 -translate-y-1/2 text-white h-full px-2"
+              >
                 <ChevronLeft />
               </button>
               <button
                 onClick={nextSlide}
-                className="absolute right-0 top-1/2 -translate-y-1/2 text-white h-full px-2">
+                className="absolute right-0 top-1/2 -translate-y-1/2 text-white h-full px-2"
+              >
                 <ChevronRight />
               </button>
 
@@ -327,12 +345,12 @@ function ShowPreview() {
           </div>
         </div>
       </div>
-      
+
       {/* Desktop Footer */}
       <div className="hidden lg:block">
         <FooterPreviewDesktop />
       </div>
-      
+
       {/* Mobile Footer */}
       <div className="lg:hidden">
         <ResponsiveFooter />

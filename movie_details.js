@@ -1,15 +1,15 @@
 // -------------------- CONTENT TO MODIFY BELOW THIS LINE --------------------
 
-export const movieTitle = `Tutta Colpa\ndel Rock`;
-export const releaseDate = `28.08.2025`;
-export const releasePreviewDate = `09.08.2025`;
-export const descriptionTextDate = `Dal 28 agosto al cinema\nin anteprima 9 e 10 agosto`;
+export const movieTitle = `Duse`;
+export const releaseDate = `18.09.2025`;
+export const releasePreviewDate = `18.09.2025`;
+export const descriptionTextDate = `Dal 18 settembre al cinema`;
 
-export const fullSinossi = `Bruno è un ex chitarrista rock caduto in disgrazia, bugiardo patologico, egoista, vanesio e padre assente. Dopo una sequenza di errori tragicomici finisce in carcere. Sembra che abbia toccato il fondo e, invece, proprio nel luogo più costrittivo che esista, nasce per lui un’occasione imprevista: fondare una band con altri detenuti per partecipare al Roma Rock Contest e vincere i soldi necessari a mantenere una promessa fatta alla figlia Tina: portarla negli USA per un leggendario "Rock Tour". Intorno a lui si raccoglie un gruppo di improbabili musicisti reclusi: Roberto, il suo compagno di cella e padre affettuoso; Osso, un gigante minaccioso eppure fragile; il Professore, un intellettuale schivo e silenzioso; Eva, una batterista sui generis e K Bone, un ex-trapper che si trasforma in penna e vero spirito trainante della band. Tra momenti comici, scontri e legami inaspettati, la musica diventa un’occasione di rinascita, amicizia e riscatto.`;
+export const fullSinossi = `Eleonora Duse ha una leggendaria carriera alle spalle che sembra ormai conclusa, ma nei tempi feroci tra la Grande Guerra e l’ascesa del fascismo, la Divina sente un richiamo più forte di ogni rassegnazione e torna lì dove la sua vita è iniziata: sul palcoscenico. Non è solo il desiderio di recitare a muoverla, ma un’urgenza profonda: la necessità di riaffermare sé stessa in un mondo che cambia inesorabilmente e che minaccia di toglierle tutto, persino l’indipendenza che ha conquistato con il lavoro di tutta una vita. Inaspettati rovesci finanziari la mettono di fronte a una scelta, e così, ancora una volta, Eleonora sceglie il teatro come unico spazio di verità e di resistenza. Con la sua arte come unica arma, sfida il tempo e il disincanto, trasformando ogni parola e ogni gesto in un atto rivoluzionario. Ma il prezzo della bellezza contro la brutalità del potere e della Storia è alto, gli affetti sembrano dissolversi e la sua salute si aggrava. Eppure, Eleonora affronterà l’ultimo viaggio dimostrando che si può rinunciare alla vita stessa, ma mai alla propria natura.`;
 
-export const detailsCast = `Lillo Petrolo, Maurizio Lastrico, Elio, Naska, Valerio Aprea, Massimo De Lorenzo, Agnese Claisse, Massimo Cagnina con Carolina Crescentini`; //cast
+export const detailsCast = `Valeria Bruni Tedeschi, Fanni Wrochna, Noémie Merlant, Fausto Russo Alesi, Edoardo Sorgente, Vincenzo Nemolato, Gaja Masciale, Vincenza Modica, Mimmo Borrelli, Savino Paparella, Vincenzo Pirrotta, Federico Pacifici, Marcello Mazzarella`; //cast
 
-export const locandinaOrizzontale = `tuttacolpadelrock-orizz.jpg`;
+export const locandinaOrizzontale = `duse-orizz.jpg`;
 
 // -------------------- DO NOT MODIFY BELOW THIS LINE --------------------
 

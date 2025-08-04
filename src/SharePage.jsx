@@ -156,7 +156,7 @@ function SharePage() {
             ) : (
               <div className="relative w-full h-full" style={{ backgroundImage: `url(${locandina_orizz})`, backgroundSize: 'cover', backgroundPosition: 'center' }}>
                 <iframe
-                  src="https://www.youtube-nocookie.com/embed/P1S-tdHk1mY"
+                  src="https://www.youtube-nocookie.com/embed/atWVdDj5DLc"
                   title="Tutta Colpa del Rock - Trailer"
                   className="w-full h-full"
                   frameBorder="0"
